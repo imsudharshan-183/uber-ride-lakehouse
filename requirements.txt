@@ -1,0 +1,9 @@
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+Faker==25.9.2
+pyspark==4.1.1
+deltalake==1.7.0
+pyarrow==24.0.0
+httpx==0.28.1
+kafka-python==2.3.0

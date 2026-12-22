@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uber · Ride Lakehouse</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#14181a;font:14px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#101414;color:#fff}main,.nav{max-width:1280px;margin:auto;padding:0 44px}
+.nav,.flex,.row,.buttons,.tabs{display:flex;align-items:center;gap:14px}.nav{height:74px;gap:22px}.word{font-size:28px;letter-spacing:-1.3px;font-weight:600}.brand{padding-left:20px;border-left:1px solid #495051;color:#dadfdf;font-weight:500;font-size:16px}
+.tabs{height:100%;gap:22px;margin-left:25px}.tabs button{border-radius:0;padding:0 2px;background:none;color:#aeb5b5;height:100%;border:0;border-bottom:3px solid transparent}.tabs button.on{color:white;border-color:#84ebc4}
+button,select,a{font:600 14px "Segoe UI",sans-serif;cursor:pointer;border-radius:9px;padding:11px 16px;border:1px solid #dfe3e4;background:white;text-decoration:none;color:inherit}
+button:hover,a:hover,select:hover{filter:brightness(.94)}button:disabled{opacity:.55}button.primary{background:#101414;color:white;border-color:#101414;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+#state{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:500;color:#dce3e2;font-size:13px}
+#state:before{content:"";width:8px;height:8px;border-radius:50%;background:#f3b85e;box-shadow:0 0 0 4px #ffffff12}#state.live:before{background:#65e3ac}
+.row{justify-content:space-between}.top{margin:33px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:32px;font-weight:650;letter-spacing:-1.1px}h2{font-size:18px;letter-spacing:-.45px;font-weight:650}
+p,.muted,small{color:#657075;line-height:1.6}p{margin-top:5px}small{font-size:12px}.buttons{gap:9px}.buttons select{padding-right:12px;font-weight:500}
+.grid{display:grid;gap:17px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:white;border:1px solid #e2e6e7;border-radius:16px;padding:22px 24px;min-width:0;box-shadow:0 2px 3px #13212803}
+.metric{display:flex;align-items:center;gap:9px;color:#535e61;font-weight:500}
+.metric svg{color:#37826f;width:19px;height:19px}.value{font-size:clamp(24px,2.4vw,35px);letter-spacing:-1px;font-weight:620;line-height:1.3;margin:11px 0 4px}
+.charts{grid-template-columns:1.85fr 1fr}.charts .card{min-height:307px}.tag{font-size:12px;color:#367464;display:flex;align-items:center;gap:7px}.tag:before{content:"";width:14px;border-top:3px solid #038565;border-radius:4px}
+#trend{height:216px;margin-top:6px;position:relative}#trend svg{overflow:visible;width:100%;height:100%}
+#tip{position:absolute;padding:7px 10px;border-radius:7px;pointer-events:none;color:white;background:#152b26;font-size:12px;top:0}
+#bars{display:grid;gap:17px;margin-top:22px}.bar{display:grid;grid-template-columns:98px 1fr 34px;gap:10px;align-items:center;font-size:13px}.rail{background:#f0f3f2;border-radius:4px;overflow:hidden}.fill{height:10px;background:#228e77;border-radius:4px}.bar b{text-align:right;font-weight:600}
+.table{padding:0;overflow:hidden;margin-bottom:25px}.table .row{padding:22px 24px 18px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}td,th{padding:14px 20px;border-top:1px solid #edf0f0}th{background:#f8f9fa;color:#647075;font-weight:500;font-size:12px}td:first-child,th:first-child{padding-left:24px}td:last-child,th:last-child{text-align:right;padding-right:24px}
+.chip{border-radius:20px;padding:4px 9px;background:#e5f6ed;color:#17664d;font-size:12px;font-weight:500}.cancel{color:#9b453d;background:#fff0ec}.link{display:flex;align-items:center;gap:7px;font-size:13px;padding:8px 12px}
+svg{vertical-align:middle}footer{font-size:12px;color:#6b7579;padding:0 0 28px}dialog{padding:27px;border:none;border-radius:19px;color:inherit;width:min(450px,94%);box-shadow:0 20px 100px #0003}dialog::backdrop{background:#111b1c75;backdrop-filter:blur(3px)}
+label{display:grid;gap:6px;font-weight:500;margin:15px 0;flex:1;min-width:0}label select,input{border-radius:8px;border:1px solid #d7dddd;background:#fff;font:inherit;padding:11px;width:100%}form .primary{width:100%;margin-top:12px}form .flex label{margin:0}#close{border:0;padding:0;font-size:23px}
+#receipt{margin:18px 0 2px;padding:17px;border-radius:10px;background:#e7f8f2;line-height:1.8}#issue{color:#9b453d;padding-top:15px}.empty{display:grid;place-items:center;color:#718087;min-height:135px}
+[hidden]{display:none!important}.three{grid-template-columns:repeat(3,1fr)}#pipeline h3{margin:16px 0 8px;font-size:15px}code{font-family:Consolas,monospace}.num{font-weight:600}.layer{color:#08765c;font-weight:600;font-size:13px}.stage{padding:10px 0;border-bottom:1px solid #eee}
+@media(max-width:970px){main,.nav{padding:0 20px}.grid:not(.charts,.three){grid-template-columns:1fr 1fr}.top{align-items:start;flex-direction:column}.charts,.three{grid-template-columns:1fr}.tabs{margin-left:0}.card{padding:18px}.table{padding:0}.nav{gap:15px}.bar{grid-template-columns:95px 1fr 45px}.value{font-size:27px}}
+@media(max-width:640px){main,.nav{padding:0 14px}.nav{flex-wrap:wrap;gap:12px;height:auto;padding-top:12px}.brand{font-size:14px;padding-left:10px}.tabs{order:4;width:100%;height:38px}.top{margin:22px 0 15px}.buttons{flex-wrap:wrap;width:100%}.buttons>*{flex:1}.buttons .primary{flex-basis:100%}.grid{gap:10px;margin-bottom:10px}h1{font-size:27px}.card:not(.table){padding:16px 13px}.metric{font-size:12px;gap:5px}.value{font-size:clamp(18px,5.2vw,26px)}small{font-size:11px}.table .row{padding:16px}.tag{display:none}.metric svg{width:15px}.buttons select{min-width:0}#state{font-size:11px}.word{font-size:24px}.charts .card{min-height:280px}}
+.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.feed .row{flex-wrap:wrap}.feed h2{margin:10px 0 3px}.feed p{font-size:13px}.feed .link{display:inline-flex;margin-top:14px}.feed code{color:#1b5449}.feed .chip{border-radius:6px}#pipeline .top{margin-top:26px}
+@media(max-width:680px){.grid.feed{grid-template-columns:1fr!important}}
+</style></head>
+<body>
+<header><div class="nav"><div class="word">Uber</div><div class="brand">Ride Lakehouse</div>
+<div class="tabs"><button id="overviewTab" class="on">Overview</button><button id="pipelineTab">Pipeline</button></div>
+<div id="state" role="status">Connecting</div></div></header>
+<main><div id="issue" hidden role="alert"></div>
+<section id="overview">
+<div class="row top"><div><h1>Ride overview</h1><p id="scope">Loading ride history…</p></div>
+<div class="buttons"><select aria-label="Pickup city" id="city"><option value="">All cities</option></select>
+<select id="source" aria-label="Source"><option value="all">All sources</option><option value="bulk">Historical</option><option value="live">Live bookings</option></select>
+<button id="new" class="primary"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7"><path d="M8 1v14M1 8h14"/></svg>Book a ride</button></div></div>
+<div class="grid" id="metrics"></div>
+<div class="grid charts">
+<div class="card"><div class="row"><h2>Ride volume</h2><span class="tag">All bookings</span></div><p>Bookings per active day</p><div id="trend"></div></div>
+<div class="card"><h2>Top pickup cities</h2><p>Ranked by bookings</p><div id="bars"></div></div>
+</div>
+<div class="card table"><div class="row"><h2>Recent rides</h2><a href="/rides.csv" class="link" id="csv"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>Export CSV</a></div>
+<div class="scroll"><table><thead><tr><th>Confirmation</th><th>Booked (UTC)</th><th>Pickup city</th><th>Service</th><th>Payment</th><th>Source</th><th>Status</th><th>Fare</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+</section>
+<section id="pipeline" hidden><div class="top"><h1>Pipeline activity</h1><p>Two ingestion paths feed one Spark Structured Streaming query.</p></div>
+<div class="grid feed">
+<div class="card"><div class="row"><div class="layer">Historical data</div><span class="chip" id="prefState"></span></div>
+<h2>Prefect</h2><p id="flowSummary"></p><p id="flowTime"></p>
+<a id="flowLink" class="link" target="_blank" rel="noopener">View flow run ↗</a>
+<a href="http://127.0.0.1:4200/deployments" class="link" target="_blank" rel="noopener">Schedules ↗</a></div>
+<div class="card"><div class="row"><div class="layer">Live bookings</div><span class="chip" id="brokerState"></span></div>
+<h2>Apache Kafka</h2><p id="topicSummary"></p><p id="topicPosition"></p>
+<button class="link" id="demo">Book a test ride →</button></div>
+</div>
+<div class="grid three" id="stages"></div><div class="card table"><div class="row"><h2>Processing history</h2><small>Latest 6 batches</small></div><div class="scroll"><table><thead><tr><th>Batch</th><th>Processed (UTC)</th><th>Input events</th><th>Rejected</th><th>Delta Lake</th></tr></thead><tbody id="batches"></tbody></table></div></div>
+<div class="card table"><div class="row"><h2>Gold dimensions</h2></div><table><tbody id="dims"></tbody></table></div>
+<div class="card" style="margin-bottom:22px"><h2>Data quality</h2><p id="quality"></p></div></section>
+<footer>Local demo · Synthetic rides · USD · Times shown in UTC</footer></main>
+<dialog id="modal"><div class="row"><h2>Book a simulated ride</h2><button id="close" aria-label="Close">×</button></div>
+<p>Generate a test event for the local pipeline.</p>
+<form id="form"><label>Pickup city<select name="city" id="pickup"></select></label>
+<label>Service<select name="vehicle"><option value="1">UberX</option><option value="2">UberXL</option><option value="3">UberPOOL</option><option value="4">Uber Comfort</option><option value="5">Uber Black</option></select></label>
+<div class="flex"><label>Distance (mi)<input name="miles" type="number" min="0.1" max="500" step=".1" value="8.5" required></label><label>Duration (min)<input name="minutes" type="number" min="1" max="1440" value="24" required></label></div>
+<label>Payment<select name="payment"><option value="1">Credit card</option><option value="2">Debit card</option><option value="3">Digital wallet</option><option value="4">Cash</option></select></label>
+<label>Outcome<select name="cancelled"><option value="0">Completed</option><option value="1">Cancelled by passenger</option></select></label>
+<button class="primary" id="send">Create ride</button></form><div id="receipt" hidden role="status"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), num=x=>x.toLocaleString('en-US'), usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'}),
+esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+date=(d,year=false)=>new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:year?'numeric':undefined,timeZone:'UTC'}),
+empty='<div class="empty">No matching rides</div>';
+const icons=['M3 14l2-6q1-2 3-2h8q2 0 3 2l2 6v5H3zM4 12h16M6 15h2m8 0h2M5 19v3m14-3v3','M12 2v20m5-15c-1-4-10-4-10 1s10 3 10 8-9 5-11 1','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6','M5 17a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M19 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M7 19h9c6 0 6-7 0-7H8C2 12 2 5 8 5h8'];
+let latest, pending, serial=0, lastKey='';
+function trend(a){
+ const el=$('trend');if(!a.length){el.innerHTML=empty;return}
+ const w=el.clientWidth||600,h=215, max=Math.max(4,Math.ceil(Math.max(...a.map(r=>r.n))/4)*4), step=(w-61)/Math.max(a.length-1,1);
+ const x=i=>a.length===1?w/2:32+step*i,y=n=>177-152*n/max;
+ let grid='',lines='',marks='',labels='',hit='',group=[];
+ for(let i=0;i<=4;i++){let v=i*max/4;grid+='<path stroke="#e8eeed" stroke-dasharray="4 4" d="M32 '+y(v)+'H'+(w-24)+'"/><text x="0" y="'+(y(v)+4)+'">'+v+'</text>'}
+ const spacing=Math.ceil(60/step);
+ a.forEach((r,i)=>{
+   let X=x(i),Y=y(r.n); group.push([X,Y]);
+   if(!a[i+1]||Date.parse(a[i+1].day)-Date.parse(r.day)>86400000){
+     let path='M'+group.join(' L');
+     lines+='<path fill="url(#fade)" d="'+path+' V177 H'+group[0][0]+'Z"/><path d="'+path+'" stroke="#078364" stroke-width="2.6" stroke-linejoin="round" fill="none"/>';group=[];
+   }
+   marks+='<circle id="point'+i+'" fill="#078364" cx="'+X+'" cy="'+Y+'" r="'+(i===a.length-1||a.length<9?4:1.6)+'"/>';
+   if(i===a.length-1||i%spacing===0&&a.length-1-i>=spacing) labels+='<text text-anchor="middle" x="'+X+'" y="203">'+date(r.day)+'</text>';
+   hit+='<rect data-i="'+i+'" x="'+(X-step/2)+'" width="'+step+'" y="10" height="175" fill="transparent"/>';
+ });
+ el.innerHTML='<svg style="overflow:hidden" viewBox="0 0 '+w+' '+h+'" fill="#697878" font-size="11" role="img" aria-label="Bookings by day"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#45c199" stop-opacity=".29"/><stop offset="1" stop-color="#45c199" stop-opacity=".02"/></linearGradient></defs>'+grid+lines+marks+labels+hit+'</svg><div id="tip" hidden></div>';
+ el.querySelectorAll('rect').forEach(r=>{let i=Number(r.dataset.i),p=$('point'+i),size=p.getAttribute('r');r.onmouseenter=()=>{p.setAttribute('r',5);$('tip').textContent=date(a[i].day,true)+' · '+a[i].n+' rides';$('tip').style.left=Math.max(0,Math.min(x(i)-60,w-155))+'px';$('tip').hidden=false};r.onmouseleave=()=>{p.setAttribute('r',size);$('tip').hidden=true}});
+}
+function show(d){
+ const f=d.ingestion,k=d.kafka;
+ $('prefState').textContent='Scheduler · '+f.scheduler;
+ $('brokerState').textContent=k.state;
+ $('flowLink').href=f.server+'/runs/flow-run/'+f.flow_id;
+ $('flowSummary').textContent=num(f.rows)+' rides · '+f.maps+' reference tables · '+(f.new_file?'New batch':'Unchanged batch');
+ $('flowTime').textContent='Last verified '+f.verified_at.slice(0,19).replace('T',' ')+' UTC';
+ $('topicSummary').textContent=k.topic+' · '+k.accepted+' accepted · '+k.landed+' staged for Spark';
+ $('topicPosition').textContent=k.latest_offset===null?'Waiting for the first Kafka event':'Partition 0 · Latest offset '+k.latest_offset;
+ latest=d;const s=d.summary,a=d.daily,t=d.tables;
+ if(!$('pickup').options.length)d.options.forEach(c=>{$('city').add(new Option(c.name,c.name));$('pickup').add(new Option(c.name,c.id))});
+ $('scope').textContent=a.length?(date(a[0].day,true)+(a.length>1?' – '+date(a.at(-1).day,true):'')+'  ·  '+a.length+' active '+(a.length===1?'day':'days')):'No rides in this selection';
+ $('metrics').innerHTML=[['Total rides',num(s.total),num(s.total-s.completed)+' cancelled'],['Collected fares',usd(s.revenue),'Completed rides only'],['Completion rate',s.total?(100*s.completed/s.total).toFixed(1)+'%':'—',num(s.completed)+' completed'],['Avg. distance',s.completed?s.miles.toFixed(1)+' mi':'—','Per completed ride']].map(([label,val,note],i)=>'<div class="card"><div class="metric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="'+icons[i]+'"/></svg>'+label+'</div><div class="value">'+val+'</div><small>'+note+'</small></div>').join('');
+ trend(a);$('bars').innerHTML=d.cities.slice(0,6).map(c=>'<div class="bar"><span>'+esc(c.name)+'</span><div class="rail"><div class="fill" style="width:'+100*c.n/d.cities[0].n+'%"></div></div><b>'+num(c.n)+'</b></div>').join('')||empty;
+ $('recent').innerHTML=d.recent.map(r=>'<tr><td class="num">'+esc(r.confirmation_number)+'</td><td>'+date(r.booking_timestamp.slice(0,10))+', '+esc(r.booking_timestamp.slice(11,16))+'</td><td>'+esc(r.pickup_city)+'</td><td>'+esc(r.vehicle_type)+'</td><td>'+esc(r.payment_method)+'</td><td>'+(r.source==='live'?'Live':'Historical')+'</td><td><span class="chip '+(r.ride_status==='Completed'?'':'cancel')+'">'+esc(r.ride_status)+'</span></td><td class="num">'+usd(r.fare_cents/100)+'</td></tr>').join('')||'<tr><td colspan="8">'+empty+'</td></tr>';
+ $('stages').innerHTML=[['01 · Bronze',t.bronze,'Raw events from both sources'],['02 · Silver',t.silver_obt,'Unique rides after enrichment'],['03 · Gold',t.fact,'Facts linked to six dimensions']].map(([title,n,desc])=>'<div class="card"><div class="layer">'+title+'</div><div class="value">'+num(n)+'</div><p>'+desc+'</p></div>').join('');
+ $('batches').innerHTML=d.batches.map(b=>'<tr><td>#'+b.batch_id+'</td><td>'+esc(b.processed_at.slice(0,19).replace('T',' '))+'</td><td>'+num(b.input_count)+'</td><td>'+b.rejected+'</td><td>'+(d.published>=b.batch_id?'Published':'Pending')+'</td></tr>').join('');
+ $('dims').innerHTML=Object.entries(t).filter(([n])=>n.startsWith('dim')).map(([n,v])=>'<tr><td><code>'+esc(n)+'</code></td><td>'+(n==='dim_location'?'Type 2 · version history':'Type 1 · latest values')+'</td><td>'+num(v)+' rows</td></tr>').join('');
+ $('quality').textContent=num(t.quarantine)+' rejected events. '+num(d.warnings)+' rides have conflicting status and cancellation details. Their original values are preserved. Only completed rides contribute to fares.';
+}
+async function update(){
+ const id=++serial,q=new URLSearchParams({city:$('city').value,source:$('source').value});
+ try{const res=await fetch('/api/dashboard?'+q);if(!res.ok)throw Error();const d=await res.json();if(id!==serial)return;
+ $('state').textContent='Spark · '+d.engine;$('state').className=d.engine==='Live'?'live':'';$('issue').hidden=d.engine!=='Stopped';$('issue').textContent='The stream stopped. Check the console and restart the app.';
+ $('csv').href='/rides.csv?'+q;
+ const key=q.toString()+JSON.stringify([d.batches,d.published,d.tables,d.ingestion,d.kafka]);if(lastKey!==key){show(d);lastKey=key}
+ if(pending){const ride=pending;const r=await (await fetch('/api/rides/'+ride.ride_id)).json();if(pending!==ride)return;
+ $('receipt').textContent=ride.confirmation+' · '+usd(ride.fare)+' · Kafka offset '+ride.offset+' · '+(r.state==='Published'?'Published to Gold':r.state==='Rejected'?r.error:r.state==='Queued'?'Queued for Spark':'Writing Delta tables');
+ if(['Published','Rejected'].includes(r.state))pending=null}
+ }catch(e){$('state').className='';$('state').textContent='Disconnected';$('issue').hidden=false;$('issue').textContent='Cannot refresh the dashboard. Check that the local server is running.'}
+}
+function page(p){$('overview').hidden=p;$('pipeline').hidden=!p;$('pipelineTab').classList.toggle('on',p);$('overviewTab').classList.toggle('on',!p);if(!p&&latest)trend(latest.daily)}
+$('overviewTab').onclick=()=>page(false);$('pipelineTab').onclick=()=>page(true);
+$('demo').onclick=()=>$('new').click();
+$('source').onchange=$('city').onchange=update;
+$('new').onclick=()=>{if($('city').selectedIndex>0)$('pickup').selectedIndex=$('city').selectedIndex-1;$('receipt').hidden=true;$('form').hidden=false;$('modal').showModal()};
+$('close').onclick=()=>$('modal').close();
+$('form').onsubmit=async e=>{e.preventDefault();$('send').disabled=true;
+ try{const body=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,k==='cancelled'?!!Number(v):Number(v)]));
+ const res=await fetch('/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!res.ok)throw Error();pending=await res.json();$('form').hidden=true;$('receipt').textContent=pending.confirmation+' · Queued for Spark';$('source').value='all';$('city').value='';update()}
+ catch(e){$('receipt').textContent='Could not queue the ride. Check the server and try again.'}
+ finally{$('receipt').hidden=false;$('send').disabled=false}};
+window.onresize=()=>{if(latest)trend(latest.daily)};update().then(()=>{if(location.pathname==='/book')$('new').click()});setInterval(update,3000);
+</script></body></html>

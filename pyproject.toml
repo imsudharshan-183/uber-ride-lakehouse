@@ -1,0 +1,25 @@
+[project]
+name = "uber-ride-lakehouse"
+version = "1.0.0"
+description = "Local FastAPI, Spark Structured Streaming and Delta Lake ride analytics"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.141.1",
+    "uvicorn==0.53.0",
+    "pydantic==2.13.5",
+    "Faker==25.9.2",
+    "pyspark==4.1.1",
+    "deltalake==1.7.0",
+    "pyarrow==24.0.0",
+    "httpx==0.28.1",
+    "kafka-python==2.3.0",
+]
+
+# Spark's sdist is large. Use the base requirement from the installed distribution
+# when resolving without extras, so locking does not need to build PySpark.
+[[tool.uv.dependency-metadata]]
+name = "pyspark"
+version = "4.1.1"
+requires-dist = ["py4j>=0.10.9.7,<0.10.9.10"]
+requires-python = ">=3.10"
