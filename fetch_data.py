@@ -1,11 +1,13 @@
-"""Fetch the tutorial's synthetic inputs from the exact revision used for testing."""
+"""Download the synthetic ride dataset from a pinned public GitHub revision."""
 import hashlib
 import json
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 REVISION = "55510e80c8a9bcdf82714651685008f756a31d97"
-BASE = f"https://raw.githubusercontent.com/anshlambagit/Uber_Data_Engineer_Project/{REVISION}/Data/"
+# A stable repository ID keeps the download working across GitHub account renames.
+SOURCE_REPOSITORY_ID = 1168634821
+BASE = f"https://api.github.com/repositories/{SOURCE_REPOSITORY_ID}/contents/Data/"
 ROOT = Path(__file__).resolve().parent
 CHECKSUMS = {
     "bulk_rides": "c8fdc9b67456d1268f9dfa6703cbad6196c7eff46bcd8eb5543eef477324a15b",
@@ -29,7 +31,9 @@ def fetch():
         if path.exists():
             print("Keeping existing", path.name)
             continue
-        with urlopen(BASE + path.name, timeout=90) as response:
+        request = Request(f"{BASE}{path.name}?ref={REVISION}",
+                          headers={"Accept": "application/vnd.github.raw+json"})
+        with urlopen(request, timeout=90) as response:
             payload = response.read()
         if hashlib.sha256(payload.replace(b"\r\n", b"\n")).hexdigest() != expected:
             raise ValueError(f"Checksum mismatch for {path.name}")

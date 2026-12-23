@@ -17,7 +17,7 @@ cd uber-ride-lakehouse
 .\Start.cmd
 ```
 
-Setup downloads seven [sample files](https://github.com/anshlambagit/Uber_Data_Engineer_Project/tree/55510e80c8a9bcdf82714651685008f756a31d97/Data) at a pinned revision, verifies the downloads, installs the app and Prefect into separate Python environments, and checks the Apache Kafka archive against its SHA-512 digest. Existing data files are left untouched.
+Setup downloads seven synthetic input files from a pinned public GitHub revision, verifies their checksums, installs the app and Prefect into separate Python environments, and checks the Apache Kafka archive against its SHA-512 digest. Existing data files are left untouched. The [data loader](fetch_data.py) records the source repository ID, revision and file hashes.
 
 Allow a minute or two for the services to start. The dashboard opens automatically. Wait for **Spark · Live** and a published batch before checking the totals.
 
@@ -130,6 +130,10 @@ ORDER BY collected_usd DESC;
 - Keep the services on loopback. Use one stack at a time. Logs are in `runtime/`. Preserve the inbox, database, publication marker, Kafka data and Spark checkpoints together when backing up.
 - On Windows, Spark may warn about missing native Hadoop tools. [LocalFS.java](LocalFS.java) handles local files and checkpoints with the JDK and inherited Windows permissions.
 
-## Reference
+## References
 
-Based on [Ansh Lamba’s Uber data engineering project](https://github.com/anshlambagit/Uber_Data_Engineer_Project) and [video walkthrough](https://www.youtube.com/watch?v=5KIbhHo6GJA&t=17465s). The walkthrough uses Azure Data Factory, Event Hubs, ADLS and Databricks. This implementation uses local Prefect, Kafka, filesystem storage and PySpark. No Azure resources are provisioned.
+- [Prefect on Windows](https://docs.prefect.io/v3/how-to-guides/self-hosted/server-windows) covers self-hosting the orchestration server.
+- [Apache Kafka quickstart](https://kafka.apache.org/quickstart/) introduces brokers, topics, producers and consumers.
+- [Spark Structured Streaming](https://spark.apache.org/docs/latest/streaming/index.html) explains microbatches, streaming sources and checkpoints.
+- [Delta Lake for Python](https://delta-io.github.io/delta-rs/) covers reading and writing Delta tables with delta-rs.
+- [FastAPI user guide](https://fastapi.tiangolo.com/tutorial/) covers request validation and HTTP endpoints.
